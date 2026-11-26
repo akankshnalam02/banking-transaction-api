@@ -1,4 +1,4 @@
-package com.gayatri.banking_api;
+package com.akanksh.banking_api;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,3 +11,4 @@ public class BankingApiApplication {
 	}
 
 }
+

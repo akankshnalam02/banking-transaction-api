@@ -1,8 +1,8 @@
-package com.gayatri.banking_api.service;
+package com.akanksh.banking_api.service;
 
-import com.gayatri.banking_api.model.*;
-import com.gayatri.banking_api.repository.AccountRepository;
-import com.gayatri.banking_api.repository.TransactionRepository;
+import com.akanksh.banking_api.model.*;
+import com.akanksh.banking_api.repository.AccountRepository;
+import com.akanksh.banking_api.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -37,7 +37,7 @@ public class AccountService {
 
         if (account.getBalance() < 500)
             throw new RuntimeException(
-                    "Minimum opening balance is ₹500");
+                    "Minimum opening balance is â‚¹500");
 
         account.setActive(true);
         return accountRepo.save(account);
@@ -51,7 +51,7 @@ public class AccountService {
 
         if (amount > 100000)
             throw new RuntimeException(
-                    "Single deposit cannot exceed ₹1,00,000");
+                    "Single deposit cannot exceed â‚¹1,00,000");
 
         Account account = getById(accountId);
 
@@ -66,7 +66,7 @@ public class AccountService {
                 .account(account)
                 .amount(amount)
                 .type(TransactionType.DEPOSIT)
-                .description("Deposit of ₹" + amount)
+                .description("Deposit of â‚¹" + amount)
                 .status(TransactionStatus.SUCCESS)
                 .balanceAfter(newBalance)
                 .build());
@@ -87,13 +87,13 @@ public class AccountService {
 
         if (account.getBalance() < amount)
             throw new RuntimeException(
-                    "Insufficient balance. Available: ₹"
+                    "Insufficient balance. Available: â‚¹"
                             + account.getBalance());
 
         double balanceAfter = account.getBalance() - amount;
         if (balanceAfter < 500)
             throw new RuntimeException(
-                    "Cannot withdraw. Minimum balance ₹500 must be maintained");
+                    "Cannot withdraw. Minimum balance â‚¹500 must be maintained");
 
         account.setBalance(balanceAfter);
         accountRepo.save(account);
@@ -102,7 +102,7 @@ public class AccountService {
                 .account(account)
                 .amount(amount)
                 .type(TransactionType.WITHDRAW)
-                .description("Withdrawal of ₹" + amount)
+                .description("Withdrawal of â‚¹" + amount)
                 .status(TransactionStatus.SUCCESS)
                 .balanceAfter(balanceAfter)
                 .build());
@@ -129,12 +129,12 @@ public class AccountService {
 
         if (from.getBalance() < amount)
             throw new RuntimeException(
-                    "Insufficient balance. Available: ₹"
+                    "Insufficient balance. Available: â‚¹"
                             + from.getBalance());
 
         if ((from.getBalance() - amount) < 500)
             throw new RuntimeException(
-                    "Transfer would breach minimum balance of ₹500");
+                    "Transfer would breach minimum balance of â‚¹500");
 
         from.setBalance(from.getBalance() - amount);
         accountRepo.save(from);
@@ -160,7 +160,7 @@ public class AccountService {
                 .balanceAfter(to.getBalance())
                 .build());
 
-        return "₹" + amount + " transferred from "
+        return "â‚¹" + amount + " transferred from "
                 + from.getAccountNumber()
                 + " to " + to.getAccountNumber();
     }

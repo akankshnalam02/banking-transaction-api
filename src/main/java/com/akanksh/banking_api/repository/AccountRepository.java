@@ -1,6 +1,6 @@
-package com.gayatri.banking_api.repository;
+package com.akanksh.banking_api.repository;
 
-import com.gayatri.banking_api.model.Account;
+import com.akanksh.banking_api.model.Account;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import java.util.List;

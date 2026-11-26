@@ -1,8 +1,8 @@
-package com.gayatri.banking_api.controller;
+package com.akanksh.banking_api.controller;
 
-import com.gayatri.banking_api.model.Account;
-import com.gayatri.banking_api.model.Transaction;
-import com.gayatri.banking_api.service.AccountService;
+import com.akanksh.banking_api.model.Account;
+import com.akanksh.banking_api.model.Transaction;
+import com.akanksh.banking_api.service.AccountService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,4 +1,4 @@
-package com.gayatri.banking_api.model;
+package com.akanksh.banking_api.model;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -17,7 +17,7 @@ public class Transaction {
     private Long id;
 
     // Links this transaction to an Account
-    // Many transactions → belong to → One account
+    // Many transactions â†’ belong to â†’ One account
     @ManyToOne
     @JoinColumn(name = "account_id")
     private Account account;

@@ -1,4 +1,4 @@
-package com.gayatri.banking_api;
+package com.akanksh.banking_api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -11,3 +11,4 @@ class BankingApiApplicationTests {
 	}
 
 }
+

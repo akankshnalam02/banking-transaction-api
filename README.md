@@ -1,214 +1,116 @@
-# 🏦 Banking Transaction REST API
+﻿# Banking Transaction REST API
 
-A RESTful API built with **Java** and **Spring Boot** that handles bank account management, deposits, withdrawals, and fund transfers — backed by **MySQL** with full transaction safety using `@Transactional`.
+**Maintained and extended by Akanksh Nalam**
 
----
+A Java-based REST API for banking operations, built using Spring Boot, Spring Data JPA, Hibernate and MySQL.
 
-## 📌 Overview
+## Features
 
-This project simulates core banking operations through a clean REST API. It demonstrates a production-style 3-layer architecture (Controller → Service → Repository), business rule enforcement, and data integrity during multi-step operations like fund transfers.
+- Create and retrieve bank accounts
+- Deposit and withdraw funds
+- Transfer funds between accounts
+- View transaction history
+- Validate account balances and transaction limits
+- Handle application exceptions with structured JSON responses
+- Maintain transactional consistency during fund transfers
 
----
+## Technology Stack
 
-## ✨ Features
+- Java 17
+- Spring Boot 4
+- Spring Data JPA and Hibernate
+- MySQL 8
+- Maven
+- REST Assured
+- JUnit
 
-- **Account Management** — create accounts with auto-generated unique account numbers
-- **Deposits & Withdrawals** — with business rule validation
-- **Fund Transfers** — atomic, all-or-nothing transfers between accounts using `@Transactional`
-- **Transaction History** — full audit trail of every deposit, withdrawal, and transfer (including failed attempts)
-- **Global Exception Handling** — consistent, clean JSON error responses across all endpoints
-- **Business Rule Enforcement**:
-    - Minimum opening balance: ₹500
-    - Minimum balance must always be maintained: ₹500
-    - Maximum single deposit: ₹1,00,000
-    - Cannot withdraw more than available balance
-    - Cannot transfer to the same account
-    - Inactive accounts cannot transact
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Language | Java 17 |
-| Framework | Spring Boot 4.0 |
-| Database | MySQL 8.0 |
-| ORM | Spring Data JPA + Hibernate |
-| Build Tool | Maven |
-| API Testing | Postman |
-
----
-
-## 🏗️ Architecture
-
-```
-Client (Postman / React)
-        │
-        ▼
-┌───────────────────┐
-│   Controller       │  ← handles HTTP requests, returns JSON
-└─────────┬──────────┘
-          ▼
-┌───────────────────┐
-│   Service          │  ← business rules, @Transactional logic
-└─────────┬──────────┘
-          ▼
-┌───────────────────┐
-│   Repository       │  ← Spring Data JPA, talks to MySQL
-└─────────┬──────────┘
-          ▼
-      MySQL Database
-```
-
-**Project structure:**
-
-```
-src/main/java/com/gayatri/banking_api/
-├── model/
-│   ├── Account.java
-│   ├── Transaction.java
-│   ├── AccountType.java
-│   ├── TransactionType.java
-│   └── TransactionStatus.java
-├── repository/
-│   ├── AccountRepository.java
-│   └── TransactionRepository.java
-├── service/
-│   └── AccountService.java
-├── exception/
-│   └── GlobalExceptionHandler.java
-├── controller/
-│   └── AccountController.java
-└── BankingApiApplication.java
-```
-
----
-
-## 🔌 API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/accounts` | Create a new account |
-| `GET` | `/api/accounts` | Get all active accounts |
-| `GET` | `/api/accounts/{id}` | Get account by ID |
-| `POST` | `/api/accounts/{id}/deposit?amount=` | Deposit money |
-| `POST` | `/api/accounts/{id}/withdraw?amount=` | Withdraw money |
-| `POST` | `/api/transfer?fromId=&toId=&amount=` | Transfer between accounts |
-| `GET` | `/api/transactions/{accountId}` | Get transaction history |
+| POST | `/api/accounts` | Create an account |
+| GET | `/api/accounts` | Retrieve all accounts |
+| GET | `/api/accounts/{id}` | Retrieve an account |
+| POST | `/api/accounts/{id}/deposit?amount=` | Deposit funds |
+| POST | `/api/accounts/{id}/withdraw?amount=` | Withdraw funds |
+| POST | `/api/transfer?fromId=&toId=&amount=` | Transfer funds |
+| GET | `/api/transactions/{accountId}` | View transaction history |
 
----
-
-## 📋 Sample Requests
-
-**Create an account:**
-```http
-POST /api/accounts
-Content-Type: application/json
-
-{
-    "ownerName": "Gayatri",
-    "balance": 10000,
-    "accountType": "SAVINGS"
-}
-```
-
-**Response:**
-```json
-{
-    "id": 1,
-    "accountNumber": "ACC-1717580200000",
-    "ownerName": "Gayatri",
-    "balance": 10000.0,
-    "accountType": "SAVINGS",
-    "active": true,
-    "createdAt": "2026-06-08T10:30:00"
-}
-```
-
-**Deposit money:**
-```http
-POST /api/accounts/1/deposit?amount=5000
-```
-
-**Transfer money:**
-```http
-POST /api/transfer?fromId=1&toId=2&amount=3000
-```
-
-**Error response example:**
-```json
-{
-    "success": false,
-    "message": "Insufficient balance. Available: ₹2000.0",
-    "timestamp": "2026-06-08T10:35:12"
-}
-```
-
----
-
-## ⚙️ Setup & Run Locally
+## Run Locally
 
 ### Prerequisites
-- Java 17+
-- MySQL 8.0+
-- Maven
 
-### Steps
+- Java 17 or later
+- MySQL 8
+- Git
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/EDIGARGAYATRI/banking-transaction-api.git
-   cd banking-transaction-api
-   ```
+### 1. Clone this repository
 
-2. **Create the database**
-   ```sql
-   CREATE DATABASE banking_db;
-   ```
+```bash
+git clone https://github.com/akankshnalam02/banking-transaction-api.git
+cd banking-transaction-api
+```
 
-3. **Configure `application.properties`**
-   ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/banking_db
-   spring.datasource.username=root
-   spring.datasource.password=yourpassword
-   spring.jpa.hibernate.ddl-auto=update
-   ```
+### 2. Create the database
 
-4. **Run the application**
-   ```bash
-   mvn spring-boot:run
-   ```
+```sql
+CREATE DATABASE banking_db;
+```
 
-5. **Test with Postman**
-   API runs on `http://localhost:8080`
+### 3. Configure database credentials
 
----
+Copy `src/main/resources/application.properties.example` to `src/main/resources/application.properties`.
 
-## 🔑 Key Technical Highlights
+Update your local MySQL username and password in the new file.
 
-- **`@Transactional` for data safety** — during a fund transfer, 4 database operations (debit sender, credit receiver, 2 transaction records) either *all* succeed or *all* roll back, guaranteeing no money is ever lost mid-transfer.
-- **Spring Data JPA method-name queries** — e.g. `findByAccountIdOrderByCreatedAtDesc()` auto-generates SQL without writing a single query manually.
-- **Custom JPQL** for aggregations like total deposits/withdrawals per account.
-- **Centralized exception handling** via `@RestControllerAdvice` — every error returns the same clean JSON shape (`success`, `message`, `timestamp`) instead of Spring's default stack-trace response.
-- **Soft delete pattern** — accounts are never physically deleted, only marked `active = false`, preserving full audit history (standard banking practice).
+Do not commit your actual database credentials.
 
----
+### 4. Run the application
 
-## 🚀 Future Improvements
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-- [ ] Add Spring Security with JWT authentication
-- [ ] Add pagination for transaction history
-- [ ] Connect a React frontend for a full-stack demo
-- [ ] Add unit tests with JUnit + Mockito
-- [ ] Dockerize the application
+The application starts at `http://localhost:8080`.
 
----
+## API Testing
 
-## 👩‍💻 Author
+REST Assured tests are included in the project.
 
-**Gayatri Edigar**
-Junior Full Stack Developer | I-Exceed Technology Solutions
+Run the API test class:
 
-- GitHub: [@EDIGARGAYATRI](https://github.com/EDIGARGAYATRI)
-- LinkedIn: [gayatri-edigar](https://linkedin.com/in/gayatri-edigar-352316234)
+```powershell
+.\mvnw.cmd -Dtest=AccountApiTest test
+```
+
+Run the complete test suite:
+
+```powershell
+.\mvnw.cmd test
+```
+
+### Verified Test Results
+
+- REST Assured API tests: 10 passed
+- Spring Boot application context test: 1 passed
+- Total: 11 passed
+- Failures: 0
+- Errors: 0
+
+## Contributions and Project Background
+
+This repository is maintained and extended by **Akanksh Nalam**.
+
+My work on this repository includes:
+- Updating the Java package namespace and Maven group ID.
+- Adding REST Assured API automation tests.
+- Testing account operations, deposits, withdrawals, transfers and validation scenarios.
+- Running and verifying the complete Maven test suite.
+
+The original application was based on the public project by **Gayatri Edigar**. The existing implementation has been adapted and extended; original authorship is not claimed for code that was reused.
+
+## Maintainer
+
+**Akanksh Nalam**
+
+GitHub: https://github.com/akankshnalam02

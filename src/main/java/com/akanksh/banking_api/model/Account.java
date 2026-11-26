@@ -1,4 +1,4 @@
-package com.gayatri.banking_api.model;      // 1. where this file lives
+package com.akanksh.banking_api.model;      // 1. where this file lives
 
 import jakarta.persistence.*;               // 2. JPA annotations
 import lombok.*;                            // 3. auto-generate boilerplate

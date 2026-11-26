@@ -1,4 +1,4 @@
-package com.gayatri.banking_api.exception;
+package com.akanksh.banking_api.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
